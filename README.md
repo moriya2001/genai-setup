@@ -1,77 +1,52 @@
-# Text Generation with Gemini
-## Installation
-### Windows
+# Self-Consistency with Multiple Paths
 
-```bash
-python -m venv .venv
-```
+## Overview
 
-Activate:
+This project demonstrates the **Self-Consistency Prompting** technique using the **Groq API** and a Large Language Model (LLM).
 
-```bash
-.venv\Scripts\activate
-```
+Instead of relying on a single reasoning path, the same prompt is sent to the model multiple times using a higher temperature. Since each response may follow a different reasoning path, the final answers are collected and compared.
 
-### macOS/Linux
-
-```bash
-python3 -m venv .venv
-```
-
-Activate:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Configure the API Key
-
-Create a `.env` file in the project root.
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
----
-
-## Run the Project
-
-```bash
-python main.py
-```
-
----
-
-## Example
-
-Input:
-
-```
-Explain Artificial Intelligence.
-```
-
-Output:
-
-```
-Artificial Intelligence (AI) is a branch of computer science that enables machines to perform tasks that typically require human intelligence, such as learning, reasoning, problem-solving, and understanding language.
-```
+The most frequently occurring answer is selected through **majority voting**, making the final result more reliable for reasoning-based tasks.
 
 ---
 
 ## Project Structure
 
-Text-Generation-Demo/
+```text
+Self-Consistency-Demo/
 │
-├── .env
-├── .gitignore
+├── main.py
 ├── requirements.txt
 ├── README.md
-└── main.py
+├── .gitignore
+└── .env
+```
+
+---
+
+## Project Workflow
+
+```
+                User Question
+                      │
+                      ▼
+          Send the Same Prompt
+            Multiple Times
+                      │
+                      ▼
+      Generate Multiple Reasoning Paths
+                      │
+                      ▼
+      Extract Final Answer from Each Path
+                      │
+                      ▼
+          Count the Final Answers
+                      │
+                      ▼
+             Majority Voting
+                      │
+                      ▼
+      Most Consistent Final Answer
+```
+
+---
