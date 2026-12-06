@@ -1,77 +1,74 @@
-# Text Generation with Gemini
-## Installation
-### Windows
+# Tree-of-Thought Prompting
 
-```bash
-python -m venv .venv
-```
+## Overview
 
-Activate:
+This project demonstrates **Tree-of-Thought (ToT) Prompting**, an advanced prompt engineering technique that enables a Large Language Model (LLM) to explore multiple reasoning paths before selecting the most appropriate solution.
 
-```bash
-.venv\Scripts\activate
-```
+Unlike **Chain-of-Thought Prompting**, which follows a single sequence of reasoning, Tree-of-Thought Prompting encourages the model to generate several possible solution branches, evaluate each one independently, compare their strengths and weaknesses, and finally choose the best option.
 
-### macOS/Linux
-
-```bash
-python3 -m venv .venv
-```
-
-Activate:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Configure the API Key
-
-Create a `.env` file in the project root.
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
----
-
-## Run the Project
-
-```bash
-python main.py
-```
-
----
-
-## Example
-
-Input:
-
-```
-Explain Artificial Intelligence.
-```
-
-Output:
-
-```
-Artificial Intelligence (AI) is a branch of computer science that enables machines to perform tasks that typically require human intelligence, such as learning, reasoning, problem-solving, and understanding language.
-```
+This technique is particularly effective for complex decision-making, strategic planning, business analysis, and complex problem-solving, where evaluating multiple alternatives leads to more reliable and well-informed decisions.
 
 ---
 
 ## Project Structure
 
-Text-Generation-Demo/
+```text
+Tree-of-Thought-Prompting/
 │
-├── .env
-├── .gitignore
+├── main.py
 ├── requirements.txt
 ├── README.md
-└── main.py
+├── .gitignore
+└── .env
+```
+
+---
+
+## Project Workflow
+
+The project follows a structured Tree-of-Thought prompting workflow that enables the language model to explore multiple reasoning branches before selecting the best solution.
+
+```text
+                          Start
+                            │
+                            ▼
+             Load Environment Variables
+                            │
+                            ▼
+              Read Groq API Key (.env)
+                            │
+                            ▼
+               Initialize Groq Client
+                            │
+                            ▼
+          Define Tree-of-Thought Prompt
+                            │
+                            ▼
+          Send Prompt to the Groq LLM
+                            │
+                            ▼
+        Generate Multiple Solution Branches
+                            │
+                            ▼
+         Evaluate Each Reasoning Branch
+      (Benefits, Risks, Customer Impact)
+                            │
+                            ▼
+        Assign Scores to Every Branch
+                            │
+                            ▼
+          Compare All Alternatives
+                            │
+                            ▼
+          Select the Best Solution
+                            │
+                            ▼
+      Explain Why Other Branches Were
+                Not Selected
+                            │
+                            ▼
+       Display Structured Final Output
+                            │
+                            ▼
+                           End
+```
