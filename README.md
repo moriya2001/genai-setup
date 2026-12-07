@@ -1,77 +1,49 @@
-# Text Generation with Gemini
-## Installation
-### Windows
+# Generated-Knowledge Prompting
 
-```bash
-python -m venv .venv
-```
+## Overview
 
-Activate:
+This project demonstrates **Generated-Knowledge Prompting**, an advanced prompt engineering technique where a Large Language Model (LLM) first generates relevant background knowledge before producing the final answer.
 
-```bash
-.venv\Scripts\activate
-```
+Instead of answering a question immediately, the model first creates useful facts and contextual information related to the question. It then uses this generated knowledge to produce a more comprehensive, accurate, and well-structured response.
 
-### macOS/Linux
-
-```bash
-python3 -m venv .venv
-```
-
-Activate:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
+This technique is particularly useful for questions that require additional context or domain knowledge, helping the model generate higher-quality answers.
 
 ---
 
-## Configure the API Key
+# Project Structure
 
-Create a `.env` file in the project root.
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
----
-
-## Run the Project
-
-```bash
-python main.py
-```
-
----
-
-## Example
-
-Input:
-
-```
-Explain Artificial Intelligence.
-```
-
-Output:
-
-```
-Artificial Intelligence (AI) is a branch of computer science that enables machines to perform tasks that typically require human intelligence, such as learning, reasoning, problem-solving, and understanding language.
-```
-
----
-
-## Project Structure
-
-Text-Generation-Demo/
+```text
+Generated-Knowledge-Prompting/
 │
-├── .env
-├── .gitignore
+├── main.py
 ├── requirements.txt
 ├── README.md
-└── main.py
+├── .gitignore
+└── .env
+```
+
+---
+
+# Project Workflow
+
+```text
+                User Question
+                      │
+                      ▼
+      Generate Relevant Background Knowledge
+                      │
+                      ▼
+      Review the Generated Knowledge
+                      │
+                      ▼
+Combine Generated Knowledge with the Original Question
+                      │
+                      ▼
+ Generate a More Informed and Detailed Answer
+                      │
+                      ▼
+             Display Final Output
+```
+
+---
+
