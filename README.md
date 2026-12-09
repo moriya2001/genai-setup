@@ -1,77 +1,78 @@
-# Text Generation with Gemini
-## Installation
-### Windows
+# Demo: Least-to-Most Prompting
 
-```bash
-python -m venv .venv
-```
+## Overview
 
-Activate:
+This project demonstrates **Least-to-Most Prompting**, an advanced prompt engineering technique that enables a Large Language Model (LLM) to solve complex problems by breaking them into a sequence of simpler, manageable subtasks. Instead of expecting the model to generate the complete solution in a single response, the prompt guides it through a logical progression of intermediate steps, where each step builds upon the previous one.
 
-```bash
-.venv\Scripts\activate
-```
-
-### macOS/Linux
-
-```bash
-python3 -m venv .venv
-```
-
-Activate:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
+In this project, we use the **Groq API** with the **Llama 3.3 70B Versatile** model to implement Least-to-Most Prompting. The application sends a carefully designed prompt to the model, allowing it to reason incrementally and produce a well-structured, accurate final answer.
 
 ---
 
-## Configure the API Key
+# Project Structure
 
-Create a `.env` file in the project root.
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
----
-
-## Run the Project
-
-```bash
-python main.py
-```
-
----
-
-## Example
-
-Input:
-
-```
-Explain Artificial Intelligence.
-```
-
-Output:
-
-```
-Artificial Intelligence (AI) is a branch of computer science that enables machines to perform tasks that typically require human intelligence, such as learning, reasoning, problem-solving, and understanding language.
-```
-
----
-
-## Project Structure
-
-Text-Generation-Demo/
+```text
+Least-to-Most-Prompting/
 │
 ├── .env
 ├── .gitignore
-├── requirements.txt
 ├── README.md
+├── requirements.txt
 └── main.py
+```
+
+---
+
+# Project Workflow
+
+```text
+                                   Start
+                                      │
+                                      ▼
+                     Create Project Directory
+                                      │
+                                      ▼
+                 Create Virtual Environment
+                                      │
+                                      ▼
+                Install Required Libraries
+                                      │
+                                      ▼
+             Configure the `.env` File
+             (Store the Groq API Key)
+                                      │
+                                      ▼
+           Load Environment Variables
+                                      │
+                                      ▼
+              Initialise the Groq Client
+                                      │
+                                      ▼
+      Select the Llama 3.3 70B Versatile Model
+                                      │
+                                      ▼
+         Define the Complex Reasoning Problem
+                                      │
+                                      ▼
+       Construct the Least-to-Most Prompt
+      (Break the Problem into Smaller Steps)
+                                      │
+                                      ▼
+              Send Prompt to Groq API
+                                      │
+                                      ▼
+      LLM Solves Each Subtask Sequentially
+                                      │
+                                      ▼
+       Combine Intermediate Reasoning Steps
+                                      │
+                                      ▼
+          Generate the Final Structured Answer
+                                      │
+                                      ▼
+             Display the Output in Terminal
+                                      │
+                                      ▼
+                                      End
+```
+
+---
